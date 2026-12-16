@@ -1,0 +1,116 @@
+{
+  "appId": "substack",
+  "folderName": "substack-downloader",
+  "family": "legacy direct-video",
+  "generatedAt": "2026-11-07T10:47:36.647Z",
+  "sourceAppFolder": "factory/neutral-base/files",
+  "candidateFolder": "apps/generated-candidates/substack-downloader",
+  "sourceAdapter": "factory/templates/substack-adapter-seed.json",
+  "templateAppId": "neutral-base",
+  "manifest": {
+    "name": "Downloader for Substack",
+    "description": "Download videos from Substack posts and podcasts, one post or a whole archive. Fast, private, one click.",
+    "version": "1.0.5",
+    "permissions": [
+      "downloads",
+      "activeTab",
+      "storage",
+      "notifications",
+      "contextMenus",
+      "tabs",
+      "scripting",
+      "offscreen",
+      "webRequest",
+      "declarativeNetRequest"
+    ],
+    "hostPermissions": [
+      "https://api.github.com/*",
+      "https://auth.serp.co/*",
+      "https://substack.com/*",
+      "https://*.substack.com/*",
+      "https://substackcdn.com/*",
+      "https://*.substackcdn.com/*",
+      "https://stream.mux.com/*",
+      "https://*.mux.com/*"
+    ],
+    "matches": [
+      "https://substack.com/*",
+      "https://*.substack.com/*"
+    ],
+    "contentScripts": [
+      {
+        "matches": [
+          "https://substack.com/*",
+          "https://*.substack.com/*"
+        ],
+        "js": [
+          "site-config.js",
+          "logger.js",
+          "download-manager.js",
+          "content-bridge.js",
+          "site-adapter.js",
+          "content.js",
+          "player-button.js"
+        ],
+        "runAt": "document_idle"
+      }
+    ],
+    "backgroundServiceWorker": "background-enhanced.js",
+    "backgroundType": "module",
+    "actionPopup": "popup.html",
+    "actionTitle": "Downloader for Substack",
+    "webAccessibleResources": [
+      {
+        "resources": [
+          "inject.js",
+          "styles/download-manager.css",
+          "styles/player-button.css"
+        ],
+        "matches": [
+          "<all_urls>"
+        ]
+      },
+      {
+        "resources": [
+          "offscreen.html",
+          "offscreen.js"
+        ],
+        "matches": [
+          "<all_urls>"
+        ]
+      },
+      {
+        "resources": [
+          "modules/**/*"
+        ],
+        "matches": [
+          "<all_urls>"
+        ]
+      }
+    ]
+  },
+  "siteConfig": {
+    "siteName": "Substack",
+    "popupTitle": "Downloader for Substack",
+    "activationTitle": "Activate Video Downloader for Substack",
+    "entitlement": "substack-downloader",
+    "storagePrefix": "substack-downloader",
+    "authBaseUrl": "https://auth.serp.co",
+    "productUrl": "https://serp.ly/substack-downloader",
+    "repoOwner": "serpapps",
+    "repoName": "substack-downloader",
+    "brandAccent": "#2563eb",
+    "brandAccentHover": "#1d4ed8",
+    "logLevel": "debug"
+  },
+  "qa": {
+    "exampleUrl": "https://on.substack.com/archive",
+    "sourceHost": "on.substack.com",
+    "expansionWave": "2026-11-01-cr1",
+    "actions": [
+      {
+        "type": "probeOnly"
+      }
+    ]
+  }
+}
